@@ -114,17 +114,28 @@ document.getElementById('projectFilter').addEventListener('click', e => {
   });
 });
 
-/* ── Contact form ── */
-document.getElementById('contactForm').addEventListener('submit', function(e) {
+/* ── Contact form (saved to the dashboard inbox) ── */
+document.getElementById('contactForm').addEventListener('submit', async function (e) {
   e.preventDefault();
-  const btn = this.querySelector('.btn-submit');
-  btn.innerHTML = '<i class="bi bi-check-circle-fill"></i> Message Sent!';
-  btn.style.background = '#22c55e';
-  setTimeout(() => {
-    btn.innerHTML = '<i class="bi bi-send-fill"></i> Send Message';
-    btn.style.background = '';
-    this.reset();
-  }, 3500);
+  const form = this, btn = form.querySelector('.btn-submit');
+  const [name, email, subject] = form.querySelectorAll('input:not([name="website"])');
+  const message = form.querySelector('textarea');
+  const hp = form.querySelector('input[name="website"]');
+  const reset = (html, bg) => { btn.innerHTML = html; btn.style.background = bg || ''; };
+  btn.disabled = true; reset('<i class="bi bi-hourglass-split"></i> Sending...');
+  try {
+    const r = await fetch('/api/contact', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name: name.value, email: email.value, subject: subject.value, message: message.value, website: hp ? hp.value : '' }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(d.error || 'Could not send');
+    reset('<i class="bi bi-check-circle-fill"></i> Message Sent!', '#22c55e'); form.reset();
+  } catch (err) {
+    reset('<i class="bi bi-exclamation-circle-fill"></i> ' + (err.message || 'Failed'), '#ef4444');
+    window.location.href = 'mailto:irshadsaeed6363@gmail.com?subject=' + encodeURIComponent(subject.value || 'Project Discussion') + '&body=' + encodeURIComponent(message.value);
+  }
+  setTimeout(() => { btn.disabled = false; reset('<i class="bi bi-send-fill"></i> Send Message'); }, 3500);
 });
 
 /* ── Custom cursor ── */
@@ -140,34 +151,6 @@ if (window.matchMedia('(pointer: fine)').matches) {
     requestAnimationFrame(animCursor);
   }
   animCursor();
-  document.querySelectorAll('a, button, .project-card, .skill-tag, .filter-btn, .soc-btn').forEach(el => {
-    el.addEventListener('mouseenter', () => document.body.classList.add('c-hover'));
-    el.addEventListener('mouseleave', () => document.body.classList.remove('c-hover'));
-  });
+  document.addEventListener('mouseover', e => { if (e.target.closest('a, button, .project-card, .skill-tag, .filter-btn, .soc-btn')) document.body.classList.add('c-hover'); });
+  document.addEventListener('mouseout', e => { if (e.target.closest('a, button, .project-card, .skill-tag, .filter-btn, .soc-btn')) document.body.classList.remove('c-hover'); });
 }
-
-
-// Project filter
-const filterBtns = document.querySelectorAll('.filter-btn');
-const projectCards = document.querySelectorAll('.project-card');
- 
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    filterBtns.forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    const cat = btn.dataset.cat;
-    projectCards.forEach(card => {
-      const cardCat = card.dataset.category;
-      const show = cat === 'all' || cardCat === cat;
-      card.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
-      if (show) {
-        card.style.opacity = '1';
-        card.style.transform = '';
-        card.style.display = 'flex';
-      } else {
-        card.style.opacity = '0';
-        card.style.display = 'none';
-      }
-    });
-  });
-});

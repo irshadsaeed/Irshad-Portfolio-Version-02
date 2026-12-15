@@ -2347,3 +2347,6 @@ body.c-hover .cursor-outer {
 [data-theme="light"] .tl-dot {
   background: var(--ink-2);
 }
+
+/* dynamic filter */
+.projects-grid .project-card.hidden{display:none}

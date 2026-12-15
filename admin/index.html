@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Dashboard · Irshad Ullah Portfolio</title>
+<link rel="icon" href="/images/icon-192.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" />
+<style>
+:root{--p:#f5a623;--p2:#ffc656;--pg:rgba(245,166,35,.14);--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;--r:14px;--ease:cubic-bezier(.2,.8,.2,1)}
+[data-theme=dark]{--bg:#0a0a0f;--bg2:#101018;--card:#14141e;--card2:#1a1a26;--line:rgba(255,255,255,.08);--line2:rgba(255,255,255,.14);--t:#f4f4f5;--t2:#a1a1aa;--t3:#71717a;--sh:0 10px 40px rgba(0,0,0,.45)}
+[data-theme=light]{--bg:#f6f6f9;--bg2:#ffffff;--card:#ffffff;--card2:#f4f4f7;--line:rgba(0,0,0,.08);--line2:rgba(0,0,0,.14);--t:#18181b;--t2:#52525b;--t3:#a1a1aa;--sh:0 10px 30px rgba(20,20,40,.08)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--t);font-size:14.5px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.brand{font-family:Syne,sans-serif;letter-spacing:-.01em}
+button,input,textarea,select{font:inherit;color:inherit}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+::selection{background:var(--pg)}
+/* ── login ── */
+.login{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(900px 500px at 20% 10%,rgba(245,166,35,.14),transparent 60%),radial-gradient(700px 400px at 90% 90%,rgba(245,166,35,.08),transparent 60%),var(--bg)}
+.login-card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:38px 34px;box-shadow:var(--sh);animation:rise .6s var(--ease)}
+.logo{color:#0a0a0f!important;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#ffc656,#f5a623);display:grid;place-items:center;font-family:Syne;font-weight:800;color:#fff;font-size:18px;color:#0a0a0f;box-shadow:0 8px 24px rgba(245,166,35,.35)}
+.login h1{font-size:24px;margin:20px 0 4px}.login p{color:var(--t2);margin-bottom:24px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field label{font-size:12.5px;font-weight:600;color:var(--t2);text-transform:uppercase;letter-spacing:.06em}
+.inp,textarea.inp,select.inp{width:100%;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:11px 13px;outline:none;transition:border .2s,box-shadow .2s}
+.inp:focus{border-color:var(--p);box-shadow:0 0 0 4px var(--pg)}
+textarea.inp{resize:vertical;min-height:96px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--card2);padding:10px 16px;border-radius:11px;cursor:pointer;font-weight:600;transition:transform .15s,background .2s,border .2s,opacity .2s;white-space:nowrap}
+.btn:hover{border-color:var(--p);transform:translateY(-1px)}.btn:active{transform:none}
+.btn.pri{background:linear-gradient(135deg,#ffc656,#f5a623);border-color:transparent;color:#0a0a0f;box-shadow:0 6px 18px rgba(245,166,35,.28)}
+.btn.pri:hover{box-shadow:0 8px 26px rgba(245,166,35,.42)}
+.btn.ghost{background:transparent}.btn.danger:hover{border-color:var(--bad);color:var(--bad)}
+.btn.sm{padding:7px 11px;font-size:13px;border-radius:9px}.btn.icon{padding:8px;width:36px;height:36px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.err{color:var(--bad);font-size:13px;min-height:20px;margin-top:8px}
+/* ── shell ── */
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.side{position:sticky;top:0;height:100vh;background:var(--bg2);border-right:1px solid var(--line);padding:22px 16px;display:flex;flex-direction:column;gap:6px}
+.side .top{display:flex;align-items:center;gap:12px;padding:0 8px 22px}
+.side .brand{font-weight:800;font-size:16px;line-height:1.15}.side .brand small{display:block;font-family:'DM Sans';font-weight:500;color:var(--t3);font-size:12px}
+.nav{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:11px;color:var(--t2);cursor:pointer;font-weight:500;transition:background .2s,color .2s;position:relative}
+.nav i{font-size:17px}.nav:hover{background:var(--card2);color:var(--t)}
+.nav.on{background:var(--pg);color:var(--t)}.nav.on::before{content:'';position:absolute;left:-16px;top:10px;bottom:10px;width:3px;border-radius:3px;background:var(--p)}
+.nav .count{margin-left:auto;background:var(--p);color:#0a0a0f;font-size:11px;font-weight:700;padding:1px 7px;border-radius:20px}
+.side .foot{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.main{min-width:0}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:16px 32px;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar h1{font-size:21px}.bar .sub{color:var(--t3);font-size:13px}
+.bar .grow{flex:1}
+.dirty{display:none;align-items:center;gap:8px;color:var(--warn);font-size:13px;font-weight:600}.dirty.on{display:flex}
+.dirty i{animation:pulse 1.6s infinite}
+.menu-btn{display:none}
+.page{padding:28px 32px 60px;animation:fade .35s var(--ease)}
+/* ── cards ── */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;position:relative;overflow:hidden}
+.kpi .ic{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:var(--pg);color:var(--p2);font-size:18px;margin-bottom:14px}
+.kpi .v{font-family:Syne;font-size:30px;font-weight:800;line-height:1}.kpi .l{color:var(--t2);margin-top:6px;font-size:13px}
+.kpi::after{content:'';position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;background:radial-gradient(var(--pg),transparent 70%)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.panel h3{font-size:15.5px;margin-bottom:4px}.panel .hint{color:var(--t3);font-size:13px;margin-bottom:16px}
+.cols{display:grid;grid-template-columns:2fr 1fr;gap:18px;margin-top:18px}
+.chart{width:100%;height:220px}
+.chart .gl{stroke:var(--line)}.chart text{fill:var(--t3);font-size:10.5px;font-family:'DM Sans'}
+.tip{position:fixed;pointer-events:none;background:var(--t);color:var(--bg);padding:5px 9px;border-radius:7px;font-size:12px;font-weight:600;transform:translate(-50%,-130%);z-index:99;opacity:0;transition:opacity .12s}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}
+.row .bar2{height:6px;border-radius:6px;background:var(--pg);flex:1;overflow:hidden}.row .bar2 span{display:block;height:100%;background:var(--p);border-radius:6px}
+.status{display:flex;align-items:center;gap:8px;font-size:13.5px;padding:7px 0}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--bad);box-shadow:0 0 0 4px rgba(239,68,68,.15)}.dot.ok{background:var(--ok);box-shadow:0 0 0 4px rgba(34,197,94,.15)}
+/* ── projects ── */
+.tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:18px}
+.search{position:relative;flex:1;min-width:220px}.search i{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--t3)}.search .inp{padding-left:38px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{padding:6px 12px;border-radius:20px;border:1px solid var(--line2);font-size:12.5px;cursor:pointer;color:var(--t2);transition:.2s;background:transparent}
+.chip:hover{color:var(--t)}.chip.on{background:var(--p);border-color:var(--p);color:#0a0a0f;font-weight:600}
+.plist{display:flex;flex-direction:column;gap:10px}
+.pitem{display:grid;grid-template-columns:22px 84px 1fr auto;gap:16px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px 12px 12px;transition:border .2s,transform .2s,box-shadow .2s,opacity .2s}
+.pitem:hover{border-color:var(--line2);box-shadow:var(--sh)}
+.pitem.off{opacity:.55}.pitem.drag{opacity:.35;transform:scale(.99)}.pitem.over{border-color:var(--p);box-shadow:0 0 0 3px var(--pg)}
+.handle{color:var(--t3);cursor:grab;font-size:18px;display:grid;place-items:center}.handle:active{cursor:grabbing}
+.thumb{width:84px;height:56px;border-radius:9px;object-fit:cover;background:var(--card2);border:1px solid var(--line)}
+.pinfo{min-width:0}.pinfo b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:4px;color:var(--t3);font-size:12.5px}
+.tag{padding:2px 8px;border-radius:6px;background:var(--card2);border:1px solid var(--line);font-size:11.5px;color:var(--t2)}
+.tag.p{background:var(--pg);border-color:transparent;color:var(--p2)}.tag.g{background:rgba(34,197,94,.12);color:var(--ok);border-color:transparent}
+.tag.w{background:rgba(245,158,11,.12);color:var(--warn);border-color:transparent}
+.acts{display:flex;gap:6px;align-items:center}
+.sw{position:relative;width:38px;height:22px;border-radius:20px;background:var(--line2);cursor:pointer;transition:.2s;flex-shrink:0;border:0}
+.sw::after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s var(--ease)}
+.sw.on{background:var(--p)}.sw.on::after{left:19px}
+.star{color:var(--t3)}.star.on{color:#facc15}
+.empty{text-align:center;color:var(--t3);padding:50px 20px}.empty i{font-size:34px;display:block;margin-bottom:10px;color:var(--p2)}
+/* ── drawer ── */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(3px);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(560px,100vw);background:var(--bg2);border-left:1px solid var(--line);z-index:51;transform:translateX(100%);transition:transform .35s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid var(--line)}.dh h2{font-size:18px}
+.db{padding:22px 24px;overflow:auto;flex:1}
+.df{padding:16px 24px;border-top:1px solid var(--line);display:flex;gap:10px;justify-content:flex-end}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.drop{border:1.5px dashed var(--line2);border-radius:13px;overflow:hidden;cursor:pointer;transition:border .2s;position:relative;aspect-ratio:16/9;background:var(--card2);display:grid;place-items:center;color:var(--t3);text-align:center}
+.drop:hover,.drop.over{border-color:var(--p)}
+.drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.drop .lay{position:absolute;inset:auto 10px 10px auto;background:rgba(0,0,0,.65);color:#fff;padding:6px 10px;border-radius:8px;font-size:12px}
+.tech-in{display:flex;flex-wrap:wrap;gap:6px;background:var(--bg2);border:1px solid var(--line2);border-radius:11px;padding:8px;min-height:46px}
+.tech-in:focus-within{border-color:var(--p);box-shadow:0 0 0 4px var(--pg)}
+.tech-in span{background:var(--pg);color:var(--p2);padding:4px 6px 4px 10px;border-radius:7px;font-size:12.5px;display:flex;align-items:center;gap:4px}
+.tech-in span b{cursor:pointer;font-weight:400;opacity:.7;padding:0 3px}.tech-in input{flex:1;min-width:100px;border:0;background:transparent;outline:none;padding:4px}
+.toggles{display:flex;gap:22px;margin:6px 0 16px}.toggles label{display:flex;gap:10px;align-items:center;cursor:pointer;font-weight:500}
+/* ── messages ── */
+.mail{display:grid;grid-template-columns:360px 1fr;gap:18px;min-height:60vh}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px 15px;cursor:pointer;transition:.2s}
+.mi:hover{border-color:var(--line2)}.mi.on{border-color:var(--p);box-shadow:0 0 0 3px var(--pg)}
+.mi .h{display:flex;justify-content:space-between;gap:10px}.mi b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mi small{color:var(--t3);white-space:nowrap}
+.mi p{color:var(--t2);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mi.new b::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--p);margin-right:8px;vertical-align:middle}
+.mview{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.mview .msg{white-space:pre-wrap;line-height:1.7;margin:18px 0 22px;color:var(--t)}
+/* ── toast ── */
+.toasts{position:fixed;bottom:22px;right:22px;display:flex;flex-direction:column;gap:10px;z-index:100}
+.toast{background:var(--card);border:1px solid var(--line2);border-left:3px solid var(--ok);padding:12px 16px;border-radius:11px;box-shadow:var(--sh);display:flex;gap:10px;align-items:center;animation:rise .35s var(--ease);max-width:360px}
+.toast.bad{border-left-color:var(--bad)}.toast i{color:var(--ok)}.toast.bad i{color:var(--bad)}
+.spin{width:16px;height:16px;border:2px solid rgba(0,0,0,.2);border-top-color:#0a0a0f;border-radius:50%;animation:rot .7s linear infinite}
+.skel{background:linear-gradient(90deg,var(--card2),var(--line),var(--card2));background-size:200% 100%;animation:sh 1.2s infinite;border-radius:10px}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}}@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+@keyframes rot{to{transform:rotate(360deg)}}@keyframes pulse{50%{opacity:.35}}@keyframes sh{to{background-position:-200% 0}}
+@media(max-width:1100px){.grid4{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}.mail{grid-template-columns:1fr}}
+@media(max-width:820px){.app{grid-template-columns:1fr}.side{position:fixed;z-index:60;width:260px;transform:translateX(-100%);transition:transform .3s var(--ease)}.side.on{transform:none}.menu-btn{display:inline-flex}.bar,.page{padding-left:18px;padding-right:18px}.pitem{grid-template-columns:64px 1fr;}.pitem .handle{display:none}.thumb{width:64px;height:46px}.pitem .acts{grid-column:1/-1;justify-content:flex-end}.two{grid-template-columns:1fr}.bar .sub{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section class="login" id="login">
+  <form class="login-card" id="loginForm">
+    <div class="logo">IU</div>
+    <h1>Welcome back</h1>
+    <p>Sign in to manage your portfolio.</p>
+    <div class="field"><label for="pw">Password</label><input class="inp" id="pw" type="password" autocomplete="current-password" required autofocus /></div>
+    <button class="btn pri" style="width:100%;padding:12px" id="loginBtn"><i class="bi bi-box-arrow-in-right"></i> Sign in</button>
+    <div class="err" id="loginErr"></div>
+    <p style="margin:6px 0 0;font-size:12.5px;color:var(--t3)"><a href="/" style="color:var(--p2)">← Back to portfolio</a></p>
+  </form>
+</section>
+
+<!-- APP -->
+<div class="app hidden" id="app">
+  <aside class="side" id="side">
+    <div class="top"><div class="logo">IU</div><div class="brand">Irshad Ullah<small>Portfolio dashboard</small></div></div>
+    <a class="nav on" data-page="overview"><i class="bi bi-grid-1x2-fill"></i> Overview</a>
+    <a class="nav" data-page="projects"><i class="bi bi-collection-fill"></i> Projects <span class="count" id="projCount">0</span></a>
+    <a class="nav" data-page="messages"><i class="bi bi-envelope-fill"></i> Messages <span class="count hidden" id="msgCount">0</span></a>
+    <a class="nav" data-page="settings"><i class="bi bi-sliders"></i> Settings</a>
+    <div class="foot">
+      <a class="nav" href="/" target="_blank"><i class="bi bi-box-arrow-up-right"></i> View live site</a>
+      <a class="nav" id="themeBtn"><i class="bi bi-circle-half"></i> Theme</a>
+      <a class="nav" id="logoutBtn"><i class="bi bi-power"></i> Sign out</a>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="bar">
+      <button class="btn icon ghost menu-btn" id="menuBtn" aria-label="Menu"><i class="bi bi-list"></i></button>
+      <div><h1 id="title">Overview</h1><div class="sub" id="subtitle">How your portfolio is doing</div></div>
+      <div class="grow"></div>
+      <div class="dirty" id="dirty"><i class="bi bi-circle-fill" style="font-size:8px"></i> Unpublished changes</div>
+      <button class="btn ghost sm hidden" id="discardBtn">Discard</button>
+      <button class="btn pri" id="publishBtn" disabled><i class="bi bi-cloud-arrow-up-fill"></i> Publish</button>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section class="page" data-view="overview">
+      <div class="grid4">
+        <div class="kpi"><div class="ic"><i class="bi bi-eye-fill"></i></div><div class="v" id="kTotal">–</div><div class="l">Total visits</div></div>
+        <div class="kpi"><div class="ic"><i class="bi bi-graph-up-arrow"></i></div><div class="v" id="k30">–</div><div class="l">Visits · last 30 days</div></div>
+        <div class="kpi"><div class="ic"><i class="bi bi-collection-fill"></i></div><div class="v" id="kProj">–</div><div class="l">Projects live on site</div></div>
+        <div class="kpi"><div class="ic"><i class="bi bi-envelope-paper-fill"></i></div><div class="v" id="kMsg">–</div><div class="l">Unread messages</div></div>
+      </div>
+      <div class="cols">
+        <div class="panel"><h3>Visitors</h3><div class="hint">Daily visits over the last 30 days</div><svg class="chart" id="chart" viewBox="0 0 700 220" preserveAspectRatio="none"></svg></div>
+        <div class="panel"><h3>Most clicked projects</h3><div class="hint">Live demo and GitHub clicks</div><div class="rows" id="topClicks"></div></div>
+      </div>
+      <div class="cols" style="grid-template-columns:1fr 1fr">
+        <div class="panel"><h3>Projects by category</h3><div class="hint">What visitors can browse</div><div class="rows" id="byCat"></div></div>
+        <div class="panel"><h3>System status</h3><div class="hint">Everything the site depends on</div>
+          <div class="status"><span class="dot ok"></span> Website online on Vercel</div>
+          <div class="status"><span class="dot" id="dbDot"></span> <span id="dbTxt">Database</span></div>
+          <div class="status"><span class="dot" id="blobDot"></span> <span id="blobTxt">File storage</span></div>
+          <div class="status" style="color:var(--t3)"><i class="bi bi-clock-history"></i> <span id="updated">Never published</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="page hidden" data-view="projects">
+      <div class="tools">
+        <div class="search"><i class="bi bi-search"></i><input class="inp" id="q" placeholder="Search projects, tech, category…" /></div>
+        <button class="btn pri" id="addBtn"><i class="bi bi-plus-lg"></i> Add project</button>
+      </div>
+      <div class="chips" id="catChips" style="margin-bottom:16px"></div>
+      <div class="hint" style="color:var(--t3);font-size:12.5px;margin-bottom:10px"><i class="bi bi-arrows-move"></i> Drag to reorder · the order here is the order on your site</div>
+      <div class="plist" id="plist"></div>
+    </section>
+
+    <!-- MESSAGES -->
+    <section class="page hidden" data-view="messages">
+      <div class="tools"><div class="grow" style="flex:1;color:var(--t2)" id="msgSummary"></div><button class="btn sm" id="readAll"><i class="bi bi-check2-all"></i> Mark all read</button></div>
+      <div class="mail"><div class="mlist" id="mlist"></div><div class="mview" id="mview"><div class="empty"><i class="bi bi-envelope-open"></i>Select a message to read it</div></div></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="page hidden" data-view="settings">
+      <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:0">
+        <div class="panel">
+          <h3>Hero numbers</h3><div class="hint">The counters at the top of your homepage</div>
+          <div class="two" style="grid-template-columns:1fr 1fr 1fr">
+            <div class="field"><label>Projects</label><input class="inp" type="number" min="0" id="sProjects" /></div>
+            <div class="field"><label>Years exp</label><input class="inp" type="number" min="0" id="sYears" /></div>
+            <div class="field"><label>Clients</label><input class="inp" type="number" min="0" id="sClients" /></div>
+          </div>
+          <div class="field" style="margin-top:8px"><label>Typing roles (one per line)</label><textarea class="inp" id="sRoles" rows="5"></textarea></div>
+        </div>
+        <div class="panel">
+          <h3>CV download</h3><div class="hint">The file visitors get from "Download CV"</div>
+          <div class="field"><label>Current CV link</label><input class="inp" id="sCv" /></div>
+          <input type="file" id="cvFile" accept="application/pdf" hidden />
+          <button class="btn" id="cvBtn"><i class="bi bi-file-earmark-arrow-up-fill"></i> Upload new CV (PDF)</button>
+          <div class="field" style="margin-top:18px"><label>Filter order (one category per line)</label><textarea class="inp" id="sCats" rows="6"></textarea></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- PROJECT DRAWER -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-modal="true" role="dialog">
+  <div class="dh"><h2 id="dTitle">Edit project</h2><button class="btn icon ghost" id="dClose" aria-label="Close"><i class="bi bi-x-lg"></i></button></div>
+  <form class="db" id="pform">
+    <div class="field"><label>Cover image</label>
+      <div class="drop" id="drop"><div><i class="bi bi-image" style="font-size:28px"></i><div>Click or drop an image</div><small>PNG, JPG or WebP · resized automatically</small></div></div>
+      <input type="file" id="imgFile" accept="image/*" hidden />
+      <input class="inp" id="fImage" placeholder="…or paste an image URL" style="margin-top:8px" />
+    </div>
+    <div class="field"><label>Title</label><input class="inp" id="fTitle" required maxlength="140" /></div>
+    <div class="two">
+      <div class="field"><label>Category (filter)</label><input class="inp" id="fCategory" list="catList" required /><datalist id="catList"></datalist></div>
+      <div class="field"><label>Label on image</label><input class="inp" id="fLabel" placeholder="e.g. Booking" /></div>
+    </div>
+    <div class="field"><label>Description</label><textarea class="inp" id="fDesc" maxlength="900"></textarea></div>
+    <div class="field"><label>Tech stack <small style="text-transform:none;letter-spacing:0;font-weight:400">· press Enter or comma</small></label><div class="tech-in" id="techIn"><input id="techTxt" placeholder="Laravel, React…" /></div></div>
+    <div class="two">
+      <div class="field"><label>Live URL</label><input class="inp" id="fLive" type="url" placeholder="https://" /></div>
+      <div class="field"><label>GitHub URL</label><input class="inp" id="fGithub" type="url" placeholder="https://github.com/irshadsaeed/…" /></div>
+    </div>
+    <div class="field"><label>Badge</label><input class="inp" id="fBadge" placeholder="Live, New, Client…" maxlength="24" /></div>
+    <div class="toggles">
+      <label><button type="button" class="sw" id="fVisible"></button> Show on site</label>
+      <label><button type="button" class="sw" id="fFeatured"></button> Featured (large card)</label>
+    </div>
+  </form>
+  <div class="df"><button class="btn danger ghost" id="dDelete" style="margin-right:auto"><i class="bi bi-trash3"></i> Delete</button><button class="btn" id="dCancel">Cancel</button><button class="btn pri" id="dSave"><i class="bi bi-check-lg"></i> Done</button></div>
+</aside>
+
+<div class="tip" id="tip"></div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const img = (u) => (!u ? '' : /^https?:|^\//.test(u) ? u : '/' + u);
+const ago = (iso) => { if (!iso) return ''; const s = (Date.now() - new Date(iso)) / 1000; if (s < 60) return 'just now'; if (s < 3600) return Math.floor(s / 60) + 'm ago'; if (s < 86400) return Math.floor(s / 3600) + 'h ago'; if (s < 604800) return Math.floor(s / 86400) + 'd ago'; return new Date(iso).toLocaleDateString(); };
+
+let theme = localStorage.getItem('theme') || 'dark';
+document.documentElement.dataset.theme = theme;
+$('#themeBtn').onclick = () => { theme = theme === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = theme; localStorage.setItem('theme', theme); };
+
+function toast(msg, bad) {
+  const t = document.createElement('div'); t.className = 'toast' + (bad ? ' bad' : '');
+  t.innerHTML = `<i class="bi ${bad ? 'bi-exclamation-octagon-fill' : 'bi-check-circle-fill'}"></i><span>${esc(msg)}</span>`;
+  $('#toasts').append(t); setTimeout(() => { t.style.opacity = 0; t.style.transition = '.3s'; setTimeout(() => t.remove(), 300); }, 3200);
+}
+async function api(action, opt = {}) {
+  const r = await fetch('/api/admin?action=' + action, { credentials: 'same-origin', ...opt, headers: { 'Content-Type': 'application/json', ...(opt.headers || {}) } });
+  const d = await r.json().catch(() => ({}));
+  if (r.status === 401 && action !== 'login') { showLogin(); throw new Error('Session expired'); }
+  if (!r.ok) throw new Error(d.error || 'Request failed');
+  return d;
+}
+
+/* ── state ── */
+let data = { projects: [], settings: {} }, saved = '', msgs = [], filterCat = 'all', editing = null, sys = {};
+const snap = () => JSON.stringify(data);
+function markDirty() {
+  const d = snap() !== saved;
+  $('#dirty').classList.toggle('on', d); $('#discardBtn').classList.toggle('hidden', !d); $('#publishBtn').disabled = !d;
+}
+window.addEventListener('beforeunload', (e) => { if (snap() !== saved) { e.preventDefault(); e.returnValue = ''; } });
+
+/* ── auth ── */
+function showLogin() { $('#app').classList.add('hidden'); $('#login').classList.remove('hidden'); setTimeout(() => $('#pw').focus(), 50); }
+$('#loginForm').onsubmit = async (e) => {
+  e.preventDefault(); $('#loginErr').textContent = ''; const b = $('#loginBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Signing in';
+  try { await api('login', { method: 'POST', body: JSON.stringify({ password: $('#pw').value }) }); $('#pw').value = ''; await boot(); }
+  catch (err) { $('#loginErr').textContent = err.message; }
+  b.disabled = false; b.innerHTML = '<i class="bi bi-box-arrow-in-right"></i> Sign in';
+};
+$('#logoutBtn').onclick = async () => { await api('logout', { method: 'POST' }).catch(() => {}); showLogin(); };
+
+async function boot() {
+  sys = await api('me');
+  $('#login').classList.add('hidden'); $('#app').classList.remove('hidden');
+  const c = await api('content'); data = { projects: c.projects || [], settings: c.settings || {} }; data.updatedAt = undefined; saved = snap();
+  $('#updated').textContent = c.updatedAt ? 'Last published ' + ago(c.updatedAt) : 'Showing original content · not yet published';
+  $('#dbDot').classList.toggle('ok', sys.db); $('#dbTxt').textContent = sys.db ? 'Database connected (Upstash Redis)' : 'Database not connected — changes cannot be saved yet';
+  $('#blobDot').classList.toggle('ok', sys.blob); $('#blobTxt').textContent = sys.blob ? 'File storage connected (Vercel Blob)' : 'File storage not connected — image uploads disabled';
+  renderAll(); loadStats(); loadMsgs(); markDirty();
+}
+
+/* ── navigation ── */
+const titles = { overview: ['Overview', 'How your portfolio is doing'], projects: ['Projects', 'Add, edit, reorder and hide work'], messages: ['Messages', 'Enquiries from your contact form'], settings: ['Settings', 'Homepage numbers, CV and filters'] };
+function go(p) {
+  $$('.nav[data-page]').forEach((n) => n.classList.toggle('on', n.dataset.page === p));
+  $$('[data-view]').forEach((v) => v.classList.toggle('hidden', v.dataset.view !== p));
+  [$('#title').textContent, $('#subtitle').textContent] = titles[p]; $('#side').classList.remove('on');
+  if (p === 'messages') loadMsgs(); if (p === 'overview') loadStats();
+  history.replaceState(null, '', '#' + p);
+}
+$$('.nav[data-page]').forEach((n) => (n.onclick = () => go(n.dataset.page)));
+$('#menuBtn').onclick = () => $('#side').classList.toggle('on');
+
+/* ── overview ── */
+async function loadStats() {
+  try {
+    const s = await api('stats');
+    const n = (x) => Number(x).toLocaleString();
+    $('#kTotal').textContent = n(s.total); $('#k30').textContent = n(s.days.reduce((a, d) => a + d.v, 0)); $('#kMsg').textContent = n(s.unread);
+    drawChart(s.days);
+    const byId = Object.fromEntries(data.projects.map((p) => [p.id, p.title]));
+    const top = Object.entries(s.clicks).map(([k, v]) => [byId[k] || k, +v]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const mx = top[0] ? top[0][1] : 1;
+    $('#topClicks').innerHTML = top.length ? top.map(([t, v]) => `<div class="row"><div style="flex:1.4;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(t)}</div><div class="bar2"><span style="width:${(v / mx) * 100}%"></span></div><b style="width:34px;text-align:right">${v}</b></div>`).join('') : '<div class="empty" style="padding:30px"><i class="bi bi-cursor"></i>No clicks yet</div>';
+    setUnread(s.unread);
+  } catch (e) {}
+}
+function drawChart(days) {
+  const W = 700, H = 220, P = 26, mx = Math.max(4, ...days.map((d) => d.v)), step = (W - P * 2) / (days.length - 1);
+  const pts = days.map((d, i) => [P + i * step, H - P - (d.v / mx) * (H - P * 2)]);
+  const line = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+  let g = '';
+  for (let i = 0; i <= 3; i++) { const y = P + (i * (H - P * 2)) / 3; g += `<line class="gl" x1="${P}" x2="${W - P}" y1="${y}" y2="${y}"/><text x="0" y="${y + 3}">${Math.round(mx - (i * mx) / 3)}</text>`; }
+  days.forEach((d, i) => { if (i % 6 === 0 || i === days.length - 1) g += `<text x="${pts[i][0]}" y="${H - 6}" text-anchor="middle">${d.d.slice(5).replace('-', '/')}</text>`; });
+  $('#chart').innerHTML = `<defs><linearGradient id="ga" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f5a623" stop-opacity=".35"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></linearGradient></defs>${g}
+    <path d="${line} L${pts.at(-1)[0]} ${H - P} L${P} ${H - P}Z" fill="url(#ga)"/><path d="${line}" fill="none" stroke="#f5a623" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    ${pts.map((p, i) => `<rect x="${p[0] - step / 2}" y="0" width="${step}" height="${H}" fill="transparent" data-i="${i}"/>`).join('')}`;
+  const tip = $('#tip');
+  $('#chart').onmousemove = (e) => { const i = e.target.dataset && e.target.dataset.i; if (i == null) return (tip.style.opacity = 0); const d = days[i]; tip.textContent = `${d.v} visit${d.v == 1 ? '' : 's'} · ${new Date(d.d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`; tip.style.left = e.clientX + 'px'; tip.style.top = e.clientY + 'px'; tip.style.opacity = 1; };
+  $('#chart').onmouseleave = () => (tip.style.opacity = 0);
+}
+function renderCats() {
+  const counts = {}; data.projects.forEach((p) => p.visible !== false && (counts[p.category] = (counts[p.category] || 0) + 1));
+  const arr = Object.entries(counts).sort((a, b) => b[1] - a[1]), mx = arr[0] ? arr[0][1] : 1;
+  $('#byCat').innerHTML = arr.map(([c, v]) => `<div class="row"><div style="flex:1">${esc(c)}</div><div class="bar2"><span style="width:${(v / mx) * 100}%"></span></div><b style="width:30px;text-align:right">${v}</b></div>`).join('');
+  $('#kProj').textContent = data.projects.filter((p) => p.visible !== false).length;
+  $('#projCount').textContent = data.projects.length;
+}
+
+/* ── projects ── */
+function renderAll() { renderCats(); renderChips(); renderList(); renderSettings(); }
+function renderChips() {
+  const cats = [...new Set(data.projects.map((p) => p.category))];
+  $('#catChips').innerHTML = ['all', ...cats].map((c) => `<button class="chip ${c === filterCat ? 'on' : ''}" data-c="${esc(c)}">${c === 'all' ? 'All' : esc(c)} <span style="opacity:.6">${c === 'all' ? data.projects.length : data.projects.filter((p) => p.category === c).length}</span></button>`).join('');
+  $('#catList').innerHTML = cats.map((c) => `<option value="${esc(c)}">`).join('');
+}
+$('#catChips').onclick = (e) => { const b = e.target.closest('.chip'); if (!b) return; filterCat = b.dataset.c; renderChips(); renderList(); };
+$('#q').oninput = () => renderList();
+function renderList() {
+  const q = $('#q').value.trim().toLowerCase();
+  const items = data.projects.map((p, i) => [p, i]).filter(([p]) => (filterCat === 'all' || p.category === filterCat) && (!q || [p.title, p.category, p.description, ...(p.tech || [])].join(' ').toLowerCase().includes(q)));
+  const canDrag = filterCat === 'all' && !q;
+  $('#plist').innerHTML = items.length ? items.map(([p, i]) => `
+    <div class="pitem ${p.visible === false ? 'off' : ''}" data-i="${i}" draggable="${canDrag}">
+      <div class="handle" title="${canDrag ? 'Drag to reorder' : 'Clear search and filters to reorder'}"><i class="bi bi-grip-vertical"></i></div>
+      <img class="thumb" src="${esc(img(p.image))}" alt="" onerror="this.style.visibility='hidden'" />
+      <div class="pinfo"><b>${esc(p.title)}</b>
+        <div class="meta"><span class="tag p">${esc(p.category)}</span>${p.featured ? '<span class="tag w"><i class="bi bi-star-fill"></i> Featured</span>' : ''}${p.live ? '<span class="tag g">Live link</span>' : ''}${p.github && !/github\.com\/irshadsaeed\/?$/.test(p.github) ? '<span class="tag">Repo</span>' : '<span class="tag" style="opacity:.6">No repo</span>'}<span>${(p.tech || []).slice(0, 4).map(esc).join(' · ')}</span></div></div>
+      <div class="acts">
+        <button class="btn icon ghost star ${p.featured ? 'on' : ''}" data-a="feat" title="Featured"><i class="bi bi-star${p.featured ? '-fill' : ''}"></i></button>
+        <button class="sw ${p.visible !== false ? 'on' : ''}" data-a="vis" title="Show on site"></button>
+        <button class="btn icon ghost" data-a="dup" title="Duplicate"><i class="bi bi-copy"></i></button>
+        <button class="btn sm" data-a="edit"><i class="bi bi-pencil-fill"></i> Edit</button>
+      </div>
+    </div>`).join('') : '<div class="empty"><i class="bi bi-search"></i>No projects match.</div>';
+}
+$('#plist').onclick = (e) => {
+  const b = e.target.closest('[data-a]'), row = e.target.closest('.pitem'); if (!row) return;
+  const i = +row.dataset.i, p = data.projects[i];
+  if (!b) return openDrawer(i);
+  if (b.dataset.a === 'vis') p.visible = p.visible === false;
+  if (b.dataset.a === 'feat') p.featured = !p.featured;
+  if (b.dataset.a === 'dup') { data.projects.splice(i + 1, 0, { ...structuredClone(p), id: 'p' + Date.now().toString(36), title: p.title + ' (copy)', visible: false }); toast('Duplicated as hidden copy'); }
+  if (b.dataset.a === 'edit') return openDrawer(i);
+  renderAll(); markDirty();
+};
+/* drag & drop reorder */
+let dragI = null;
+$('#plist').addEventListener('dragstart', (e) => { const r = e.target.closest('.pitem'); if (!r) return; dragI = +r.dataset.i; r.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; });
+$('#plist').addEventListener('dragend', () => { dragI = null; $$('.pitem').forEach((r) => r.classList.remove('drag', 'over')); });
+$('#plist').addEventListener('dragover', (e) => { const r = e.target.closest('.pitem'); if (dragI == null || !r) return; e.preventDefault(); $$('.pitem.over').forEach((x) => x !== r && x.classList.remove('over')); r.classList.add('over'); });
+$('#plist').addEventListener('drop', (e) => { const r = e.target.closest('.pitem'); if (dragI == null || !r) return; e.preventDefault(); const to = +r.dataset.i; const [m] = data.projects.splice(dragI, 1); data.projects.splice(to, 0, m); renderAll(); markDirty(); });
+
+/* drawer */
+let tech = [];
+const sw = (el, on) => el.classList.toggle('on', on);
+$$('#fVisible,#fFeatured').forEach((b) => (b.onclick = () => b.classList.toggle('on')));
+function setPreview(u) { const d = $('#drop'); d.querySelector('img')?.remove(); d.querySelector('.lay')?.remove(); if (u) { d.insertAdjacentHTML('beforeend', `<img src="${esc(img(u))}" alt=""><span class="lay"><i class="bi bi-arrow-repeat"></i> Replace</span>`); } }
+function renderTech() { $$('#techIn span').forEach((s) => s.remove()); tech.forEach((t, i) => $('#techTxt').insertAdjacentHTML('beforebegin', `<span>${esc(t)}<b data-i="${i}">×</b></span>`)); }
+$('#techIn').onclick = (e) => { if (e.target.dataset.i != null) { tech.splice(+e.target.dataset.i, 1); renderTech(); } else $('#techTxt').focus(); };
+$('#techTxt').onkeydown = (e) => {
+  const v = e.target.value.trim();
+  if ((e.key === 'Enter' || e.key === ',') && v) { e.preventDefault(); v.split(',').map((x) => x.trim()).filter(Boolean).forEach((x) => tech.includes(x) || tech.push(x)); e.target.value = ''; renderTech(); }
+  else if (e.key === 'Enter') e.preventDefault();
+  else if (e.key === 'Backspace' && !v && tech.length) { tech.pop(); renderTech(); }
+};
+function openDrawer(i) {
+  editing = i; const isNew = i === -1;
+  const p = isNew ? { title: '', category: filterCat !== 'all' ? filterCat : 'Web App', label: '', description: '', image: '', live: '', github: '', badge: '', featured: false, visible: true, tech: [] } : data.projects[i];
+  $('#dTitle').textContent = isNew ? 'Add project' : 'Edit project'; $('#dDelete').classList.toggle('hidden', isNew);
+  $('#fTitle').value = p.title; $('#fCategory').value = p.category; $('#fLabel').value = p.label || ''; $('#fDesc').value = p.description || '';
+  $('#fImage').value = p.image || ''; $('#fLive').value = p.live || ''; $('#fGithub').value = p.github || ''; $('#fBadge').value = p.badge || '';
+  sw($('#fVisible'), p.visible !== false); sw($('#fFeatured'), !!p.featured); tech = [...(p.tech || [])]; renderTech(); setPreview(p.image);
+  $('#scrim').classList.add('on'); $('#drawer').classList.add('on'); setTimeout(() => $('#fTitle').focus(), 300);
+}
+function closeDrawer() { $('#scrim').classList.remove('on'); $('#drawer').classList.remove('on'); editing = null; }
+$('#addBtn').onclick = () => openDrawer(-1);
+$('#dClose').onclick = $('#dCancel').onclick = $('#scrim').onclick = closeDrawer;
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && editing !== null) closeDrawer(); if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); if (!$('#publishBtn').disabled) publish(); } });
+$('#fImage').oninput = () => setPreview($('#fImage').value.trim());
+$('#dSave').onclick = () => {
+  if (!$('#pform').reportValidity()) return;
+  const pending = $('#techTxt').value.trim(); if (pending) { pending.split(',').map((x) => x.trim()).filter(Boolean).forEach((x) => tech.includes(x) || tech.push(x)); $('#techTxt').value = ''; }
+  const p = { id: editing >= 0 ? data.projects[editing].id : 'p' + Date.now().toString(36), title: $('#fTitle').value.trim(), category: $('#fCategory').value.trim(), label: $('#fLabel').value.trim(), description: $('#fDesc').value.trim(), image: $('#fImage').value.trim(), live: $('#fLive').value.trim(), github: $('#fGithub').value.trim(), badge: $('#fBadge').value.trim(), visible: $('#fVisible').classList.contains('on'), featured: $('#fFeatured').classList.contains('on'), tech: [...tech] };
+  const wasNew = editing === -1; if (!wasNew) data.projects[editing] = p; else data.projects.unshift(p);
+  closeDrawer(); renderAll(); markDirty(); toast(wasNew ? 'Project added — press Publish to go live' : 'Saved — press Publish to go live');
+};
+$('#dDelete').onclick = () => { if (!confirm('Delete this project? You can still Discard before publishing.')) return; data.projects.splice(editing, 1); closeDrawer(); renderAll(); markDirty(); toast('Project removed'); };
+
+/* uploads (images are resized in the browser first) */
+async function resize(file, max = 1600) {
+  if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return file;
+  const bmp = await createImageBitmap(file); const k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+  const c = document.createElement('canvas'); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k); c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+  const b = await new Promise((r) => c.toBlob(r, 'image/webp', 0.86)); return b ? new File([b], file.name.replace(/\.\w+$/, '') + '.webp', { type: 'image/webp' }) : file;
+}
+async function upload(file) {
+  if (!sys.blob) throw new Error('Connect Vercel Blob storage first (see README).');
+  const f = file.type === 'application/pdf' ? file : await resize(file);
+  const r = await fetch('/api/admin?action=upload', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': f.type, 'X-Filename': f.name }, body: f });
+  const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.error || 'Upload failed'); return d.url;
+}
+async function handleImg(file) {
+  if (!file) return; const d = $('#drop'); d.style.opacity = .6;
+  try { const u = await upload(file); $('#fImage').value = u; setPreview(u); toast('Image uploaded'); } catch (e) { toast(e.message, true); }
+  d.style.opacity = 1;
+}
+$('#drop').onclick = () => $('#imgFile').click();
+$('#imgFile').onchange = (e) => { handleImg(e.target.files[0]); e.target.value = ''; };
+$('#drop').ondragover = (e) => { e.preventDefault(); $('#drop').classList.add('over'); };
+$('#drop').ondragleave = () => $('#drop').classList.remove('over');
+$('#drop').ondrop = (e) => { e.preventDefault(); $('#drop').classList.remove('over'); handleImg(e.dataTransfer.files[0]); };
+
+/* ── settings ── */
+function renderSettings() {
+  const s = data.settings || {}; s.stats = s.stats || {};
+  $('#sProjects').value = s.stats.projects ?? 50; $('#sYears').value = s.stats.years ?? 5; $('#sClients').value = s.stats.clients ?? 30;
+  $('#sRoles').value = (s.roles || []).join('\n'); $('#sCats').value = (s.categories || []).join('\n'); $('#sCv').value = s.cvUrl || '';
+}
+function readSettings() {
+  const lines = (id) => $(id).value.split('\n').map((x) => x.trim()).filter(Boolean);
+  data.settings = { stats: { projects: +$('#sProjects').value || 0, years: +$('#sYears').value || 0, clients: +$('#sClients').value || 0 }, roles: lines('#sRoles'), categories: lines('#sCats'), cvUrl: $('#sCv').value.trim() };
+  markDirty();
+}
+$$('#sProjects,#sYears,#sClients,#sRoles,#sCats,#sCv').forEach((el) => (el.oninput = readSettings));
+$('#cvBtn').onclick = () => $('#cvFile').click();
+$('#cvFile').onchange = async (e) => {
+  const f = e.target.files[0]; e.target.value = ''; if (!f) return; const b = $('#cvBtn'); b.disabled = true; b.innerHTML = '<span class="spin" style="border-top-color:var(--p)"></span> Uploading';
+  try { $('#sCv').value = await upload(f); readSettings(); toast('CV uploaded — press Publish'); } catch (err) { toast(err.message, true); }
+  b.disabled = false; b.innerHTML = '<i class="bi bi-file-earmark-arrow-up-fill"></i> Upload new CV (PDF)';
+};
+
+/* ── publish / discard ── */
+async function publish() {
+  const b = $('#publishBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span> Publishing';
+  try { const r = await api('content', { method: 'PUT', body: JSON.stringify({ projects: data.projects, settings: data.settings }) }); data = { projects: r.projects, settings: r.settings }; saved = snap(); renderAll(); $('#updated').textContent = 'Last published just now'; toast('Published — live on your site within ~20 seconds'); }
+  catch (e) { toast(e.message, true); }
+  b.innerHTML = '<i class="bi bi-cloud-arrow-up-fill"></i> Publish'; markDirty();
+}
+$('#publishBtn').onclick = publish;
+$('#discardBtn').onclick = () => { if (!confirm('Discard all unpublished changes?')) return; data = JSON.parse(saved); renderAll(); markDirty(); };
+
+/* ── messages ── */
+let openMsg = null;
+function setUnread(n) { $('#msgCount').textContent = n; $('#msgCount').classList.toggle('hidden', !n); $('#kMsg').textContent = n; }
+async function loadMsgs() { try { msgs = (await api('messages')).messages; renderMsgs(); } catch (e) {} }
+function renderMsgs() {
+  const un = msgs.filter((m) => !m.read).length; setUnread(un);
+  $('#msgSummary').textContent = msgs.length ? `${msgs.length} message${msgs.length > 1 ? 's' : ''} · ${un} unread` : '';
+  $('#mlist').innerHTML = msgs.length ? msgs.map((m) => `<div class="mi ${m.read ? '' : 'new'} ${openMsg === m.id ? 'on' : ''}" data-id="${esc(m.id)}"><div class="h"><b>${esc(m.name)}</b><small>${ago(m.date)}</small></div><div style="font-size:13px;font-weight:500">${esc(m.subject || 'No subject')}</div><p>${esc(m.message)}</p></div>`).join('') : '<div class="empty"><i class="bi bi-inbox"></i>No messages yet. New enquiries from your contact form appear here.</div>';
+}
+$('#mlist').onclick = async (e) => {
+  const el = e.target.closest('.mi'); if (!el) return; const m = msgs.find((x) => x.id === el.dataset.id); openMsg = m.id;
+  $('#mview').innerHTML = `<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><div><h2 style="font-size:19px">${esc(m.subject || 'No subject')}</h2><div style="color:var(--t2);margin-top:4px"><b style="color:var(--t)">${esc(m.name)}</b> · ${esc(m.email)}</div></div><small style="color:var(--t3)">${new Date(m.date).toLocaleString()}</small></div><div class="msg">${esc(m.message)}</div><div style="display:flex;gap:10px"><a class="btn pri" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: ' + (m.subject || 'Your message'))}"><i class="bi bi-reply-fill"></i> Reply by email</a><button class="btn danger" id="delMsg"><i class="bi bi-trash3"></i> Delete</button></div>`;
+  $('#delMsg').onclick = async () => { if (!confirm('Delete this message?')) return; msgs = (await api('messages', { method: 'DELETE', body: JSON.stringify({ id: m.id }) })).messages; openMsg = null; $('#mview').innerHTML = '<div class="empty"><i class="bi bi-envelope-open"></i>Select a message to read it</div>'; renderMsgs(); toast('Message deleted'); };
+  if (!m.read) { m.read = true; api('messages', { method: 'PATCH', body: JSON.stringify({ id: m.id }) }).catch(() => {}); }
+  renderMsgs();
+};
+$('#readAll').onclick = async () => { msgs = (await api('messages', { method: 'PATCH', body: JSON.stringify({ all: true }) })).messages; renderMsgs(); };
+
+/* ── start ── */
+boot().then(() => { const h = location.hash.slice(1); if (titles[h]) go(h); }).catch(() => showLogin());
+})();
+</script>
+</body>
+</html>
